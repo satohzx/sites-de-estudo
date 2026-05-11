@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de Estudos</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #f0f4ff;
+    color: #2d2d2d;
+    min-height: 100vh;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: white;
+    text-align: center;
+    padding: 2.5rem 1rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 40px;
+    background: #f0f4ff;
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  header h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+  }
+  header p { margin-top: .5rem; opacity: .75; font-size: .95rem; }
+
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.5rem 1rem;
+    flex-wrap: wrap;
+  }
+  nav button {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    padding: .6rem 1.6rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all .25s;
+    letter-spacing: .5px;
+  }
+  nav button.bio {
+    background: #22c55e;
+    color: white;
+    box-shadow: 0 4px 14px #22c55e55;
+  }
+  nav button.geo {
+    background: #f59e0b;
+    color: white;
+    box-shadow: 0 4px 14px #f59e0b55;
+  }
+  nav button.active, nav button:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+  main { max-width: 860px; margin: 0 auto; padding: 0 1rem 3rem; }
+
+  section { display: none; animation: fadeIn .4s ease; }
+  section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.7rem;
+    margin: 1.5rem 0 1rem;
+    padding-left: .5rem;
+    border-left: 5px solid currentColor;
+  }
+  .bio h2 { color: #16a34a; border-color: #16a34a; }
+  .geo h2 { color: #d97706; border-color: #d97706; }
+
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.3rem 1.5rem;
+    margin-bottom: 1.1rem;
+    box-shadow: 0 2px 12px #0001;
+    border-left: 5px solid transparent;
+  }
+  .bio .card { border-color: #4ade80; }
+  .geo .card { border-color: #fbbf24; }
+
+  .card h3 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-bottom: .5rem;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+  }
+  .card p, .card li {
+    font-size: .93rem;
+    line-height: 1.65;
+    color: #444;
+  }
+  .card ul { padding-left: 1.2rem; margin-top: .4rem; }
+  .card li { margin-bottom: .25rem; }
+
+  .tag {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 700;
+    padding: .15rem .55rem;
+    border-radius: 20px;
+    margin-left: .3rem;
+    vertical-align: middle;
+  }
+  .tag.imp { background: #fee2e2; color: #dc2626; }
+  .tag.dica { background: #dbeafe; color: #1d4ed8; }
+
+  .highlight {
+    background: #fef9c3;
+    border-radius: 8px;
+    padding: .4rem .75rem;
+    margin-top: .5rem;
+    font-size: .88rem;
+    color: #713f12;
+    font-weight: 600;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: .6rem;
+    font-size: .88rem;
+  }
+  th {
+    background: #f1f5f9;
+    padding: .45rem .7rem;
+    text-align: left;
+    font-weight: 800;
+    border-bottom: 2px solid #e2e8f0;
+  }
+  td {
+    padding: .4rem .7rem;
+    border-bottom: 1px solid #f1f5f9;
+    color: #444;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    flex-wrap: wrap;
+    margin-top: .5rem;
+  }
+  .flow-item {
+    background: #f1f5f9;
+    border-radius: 8px;
+    padding: .3rem .7rem;
+    font-size: .85rem;
+    font-weight: 700;
+    color: #334155;
+  }
+  .flow-arrow { color: #94a3b8; font-size: 1.1rem; }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: .8rem;
+    color: #94a3b8;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📚 Guia de Estudos</h1>
+  <p>Biologia & Geografia — baseado nos seus resumos</p>
+</header>
+
+<nav>
+  <button class="bio active" onclick="showSection('bio', this)">🧬 Biologia</button>
+  <button class="geo" onclick="showSection('geo', this)">🌍 Geografia</button>
+</nav>
+
+<main>
+
+  <!-- ========== BIOLOGIA ========== -->
+  <section id="bio" class="bio active">
+
+    <h2>Cadeia Transportadora de Elétrons</h2>
+    <div class="card">
+      <h3>⚡ O que é?</h3>
+      <p>É a <strong>última fase da respiração celular</strong>. Acontece dentro da mitocôndria e é a etapa que mais produz energia (ATP).</p>
+      <div class="highlight">💡 Resumo fácil: a célula usa elétrons pra gerar um acúmulo de moléculas que vira energia (ATP).</div>
+    </div>
+
+    <h2>Fotossíntese</h2>
+    <div class="card">
+      <h3>🌿 O que é?</h3>
+      <p>Processo pelo qual as plantas produzem seu próprio alimento usando luz solar.</p>
+      <p style="margin-top:.5rem"><strong>Precisa de:</strong> CO₂ + H₂O + Luz solar</p>
+    </div>
+    <div class="card">
+      <h3>🔆 Duas Fases</h3>
+      <ul>
+        <li><strong>Fase Clara (luz):</strong> depende diretamente da luz solar</li>
+        <li><strong>Fase Escura (Calvin):</strong> não precisa de luz diretamente — usa o CO₂</li>
+      </ul>
+    </div>
+
+    <h2>Fermentação</h2>
+    <div class="card">
+      <h3>🧪 O que é?</h3>
+      <p>Processo <strong>anaeróbico</strong> (sem oxigênio) onde microrganismos quebram matéria orgânica pra obter ATP e liberam CO₂.</p>
+      <div class="highlight">💡 Exemplo: fermento do pão e da cerveja funciona assim!</div>
+    </div>
+
+    <h2>DNA, RNA e Proteínas</h2>
+    <div class="card">
+      <h3>🔁 Replicação do DNA</h3>
+      <p>O DNA se copia de forma <strong>semiconservativa</strong> — metade do DNA original é mantida na cópia nova.</p>
+      <div class="flow">
+        <span class="flow-item">DNA</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Replicação</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Transcrição → RNA</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Tradução → Proteína</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🔤 Bases Nitrogenadas</h3>
+      <table>
+        <tr><th>DNA</th><th>RNA</th></tr>
+        <tr><td>Adenina (A)</td><td>Adenina (A)</td></tr>
+        <tr><td>Timina (T)</td><td>Uracila (U) — troca a Timina!</td></tr>
+        <tr><td>Citosina (C)</td><td>Citosina (C)</td></tr>
+        <tr><td>Guanina (G)</td><td>Guanina (G)</td></tr>
+      </table>
+      <div class="highlight">💡 A grande diferença: RNA tem Uracila no lugar da Timina.</div>
+    </div>
+
+    <h2>Divisão Celular</h2>
+    <div class="card">
+      <h3>🔬 Mitose</h3>
+      <p>A célula com <strong>46 cromossomos</strong> se divide e gera <strong>2 células filhas</strong>, cada uma com 46 cromossomos.</p>
+      <p style="margin-top:.4rem">Serve para: crescimento, cicatrização, renovação celular.</p>
+    </div>
+    <div class="card">
+      <h3>🧬 Meiose</h3>
+      <p>A célula com 46 cromossomos se divide e gera <strong>4 células filhas</strong>, cada uma com <strong>23 cromossomos</strong> (gametas: óvulo e espermatozoide).</p>
+      <ul style="margin-top:.4rem">
+        <li>XX = mulher</li>
+        <li>XY = homem</li>
+        <li>Autossomos: 22 pares (par 1 a 22)</li>
+        <li>Sexuais: par 23 (XX ou XY)</li>
+      </ul>
+    </div>
+
+    <h2>Câncer</h2>
+    <div class="card">
+      <h3>⚠️ O que é?</h3>
+      <p>Proliferação <strong>anormal e descontrolada</strong> de células.</p>
+      <ul style="margin-top:.4rem">
+        <li>A proteína <strong>p53</strong> tem papel central na regulação do ciclo celular</li>
+        <li>Quando a p53 está ausente, a célula pode proliferar sem controle (de p83 até 1B)</li>
+      </ul>
+      <div class="highlight">💡 p53 é como um "freio" do ciclo celular — sem ela, células podem virar câncer.</div>
+    </div>
+
+  </section>
+
+  <!-- ========== GEOGRAFIA ========== -->
+  <section id="geo" class="geo">
+
+    <h2>Iugoslávia</h2>
+    <div class="card">
+      <h3>📅 Quando aconteceu?</h3>
+      <p>Nos <strong>anos 90</strong>, após a queda do comunismo.</p>
+    </div>
+    <div class="card">
+      <h3>💥 Causa</h3>
+      <p>A República Socialista da Iugoslávia se fragmentou em vários países independentes: Sérvia, Croácia, Eslovênia, Bósnia, etc.</p>
+      <table style="margin-top:.6rem">
+        <tr><th>Grupo</th><th>Religião</th></tr>
+        <tr><td>Bósnios</td><td>Muçulmanos</td></tr>
+        <tr><td>Sérvios</td><td>Cristãos Ortodoxos</td></tr>
+        <tr><td>Croatas</td><td>Católicos</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>⚔️ O Conflito</h3>
+      <ul>
+        <li>Em <strong>1992</strong>: independência da Bósnia — sérvios não aceitaram e queriam unir as áreas à "Grande Sérvia"</li>
+        <li><strong>Limpeza étnica</strong>: expulsão dos não-sérvios; 8.000 muçulmanos foram executados</li>
+        <li>A <strong>ONU</strong> enviou capacetes azuis (agentes da paz), mas não tinham força suficiente pra parar a guerra</li>
+        <li>A guerra só terminou quando a <strong>OTAN</strong> fez ataques aéreos</li>
+      </ul>
+      <div class="highlight">🏳️ A Iugoslávia deixou de existir e deu origem a 7 novos países.</div>
+    </div>
+
+    <h2>Ruanda</h2>
+    <div class="card">
+      <h3>💀 O Genocídio (1994)</h3>
+      <p>Conflito entre os grupos <strong>Hutus</strong> e <strong>Tutsis</strong>.</p>
+      <ul style="margin-top:.4rem">
+        <li>Em apenas <strong>100 dias</strong>, cerca de <strong>800 mil tutsis</strong> foram mortos</li>
+        <li>A rivalidade foi intensificada durante a colonização belga, que privilegiou os Tutsis e desfavoreceu os Hutus</li>
+      </ul>
+      <div class="highlight">⚠️ Um dos maiores genocídios da história moderna.</div>
+    </div>
+
+    <h2>Irlanda do Norte</h2>
+    <div class="card">
+      <h3>✝️ O Conflito</h3>
+      <p>Conflito político entre:</p>
+      <ul style="margin-top:.4rem">
+        <li><strong>Católicos</strong>: queriam união com a República da Irlanda</li>
+        <li><strong>Protestantes</strong>: queriam continuar no Reino Unido</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🔫 Grupo Armado & Acordo de Paz</h3>
+      <ul>
+        <li><strong>IRA</strong> = Exército Republicano Irlandês (grupo armado católico)</li>
+        <li><strong>Acordo de Sexta-Feira Santa (1998)</strong> = acordo de paz que encerrou o conflito</li>
+      </ul>
+    </div>
+
+    <h2>Espanha — ETA</h2>
+    <div class="card">
+      <h3>💣 Quem era o ETA?</h3>
+      <ul>
+        <li>Grupo: <strong>ETA — Pátria Basca e Liberdade</strong></li>
+        <li>Objetivo: independência da região basca em relação à Espanha</li>
+        <li>Situação atual: o grupo anunciou o fim definitivo de suas atividades armadas em <strong>2011</strong> e se dissolveu em <strong>2018</strong></li>
+      </ul>
+    </div>
+
+    <h2>Sudão</h2>
+    <div class="card">
+      <h3>🗺️ A Divisão</h3>
+      <p>Conflitos históricos entre <strong>Norte</strong> (muçulmanos e árabes) e <strong>Sul</strong> (cristãos e animistas).</p>
+      <div class="highlight">✅ Consequência: em <strong>2011</strong> houve a independência do Sudão do Sul — o país mais jovem do mundo!</div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>Feito com base nos seus resumos ✏️ — Bons estudos! 🍀</footer>
+
+<script>
+  function showSection(id, btn) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
